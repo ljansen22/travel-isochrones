@@ -1,0 +1,165 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: system-ui, sans-serif;
+}
+
+/* The map fills the whole window; Leaflet needs it to have a height. */
+#map {
+  height: 100%;
+}
+
+/* Floating control panel in the top right, above the map. */
+#panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  width: 240px;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-size: 14px;
+}
+
+#panel h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.hint {
+  margin: 0 0 10px;
+  color: #555;
+}
+
+#search {
+  display: flex;
+  gap: 6px;
+}
+
+#search input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  font: inherit;
+}
+
+#search button {
+  padding: 5px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#search-results {
+  margin: 6px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+#search-results:empty {
+  display: none;
+}
+
+#search-results button {
+  display: block;
+  width: 100%;
+  padding: 5px 6px;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#search-results button:hover {
+  background: #f0f0f0;
+}
+
+#search-results .empty {
+  padding: 5px 6px;
+  color: #555;
+}
+
+/* One row per travel mode: checkbox, color swatch, name, area on the right. */
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.area {
+  margin-left: auto;
+  color: #555;
+  font-variant-numeric: tabular-nums;
+}
+
+#modes {
+  margin-top: 10px;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.time input {
+  flex: 1;
+}
+
+#status {
+  margin: 8px 0 0;
+  white-space: pre-line; /* show "\n" in error messages as line breaks */
+}
+
+#status:empty {
+  display: none;
+}
+
+#status.error {
+  color: #c62828;
+}
+
+/* A small spinning circle before "Calculating…" / "Searching…". */
+#status.busy::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border: 2px solid #ccc;
+  border-top-color: #555;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#search button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* On a phone, stretch the panel across the top instead of a fixed width. */
+@media (max-width: 500px) {
+  #panel {
+    left: 12px;
+    width: auto;
+  }
+}

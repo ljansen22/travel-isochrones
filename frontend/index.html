@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Isochrones</title>
+
+  <!-- Leaflet: a library for interactive maps. We load it from a CDN
+       (a public server for libraries) instead of installing it. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="panel">
+    <h1>How far can I get?</h1>
+    <p class="hint">Search an address, or click the map to move the starting point.</p>
+
+    <!-- A <form> gives us "press Enter to submit" for free. -->
+    <form id="search">
+      <input type="search" id="search-input" placeholder="e.g. Domtoren Utrecht" required minlength="2">
+      <button type="submit">Search</button>
+    </form>
+    <ul id="search-results"></ul>
+
+    <!-- Filled in by app.js from its MODES list. -->
+    <div id="modes"></div>
+
+    <label class="time">
+      Time
+      <input type="range" id="minutes" min="5" max="30" step="5" value="15">
+      <output id="minutes-out">15 min</output>
+    </label>
+
+    <p id="status">Loading…</p>
+  </div>
+
+  <!-- app.js comes last, so the elements above exist when it runs. -->
+  <script src="app.js"></script>
+</body>
+</html>

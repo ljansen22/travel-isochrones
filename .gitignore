@@ -1,0 +1,13 @@
+# Secrets — never commit your API key or home location
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Raw API responses saved while exploring
+scratch/*.geojson
+scratch/*.json
